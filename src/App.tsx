@@ -12,6 +12,9 @@ import Contact from "./pages/Contact";
 import Logout from "./pages/Logout";
 import Profile from '@/pages/Profile';
 import Starlight from "./pages/Starlight";
+import LittleHelper from "./pages/LittleHelper";
+
+
  
 import Sem1 from '@/pages/semesters/sem-1';
 import Sem2 from '@/pages/semesters/sem-2';
@@ -41,6 +44,10 @@ const App = () => (
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
              <Route path="/starlight" element={<Starlight />} />
              <Route path="/profile" element={<Profile />} />
+             <Route path="/little-helper" element={<LittleHelper />} />
+              
+
+
              <Route path="/menu/:branch/:scheme/sem-1" element={<Sem1 />} />
   <Route path="/menu/:branch/:scheme/sem-2" element={<Sem2 />} />
   <Route path="/menu/:branch/:scheme/sem-3" element={<Sem3 />} />

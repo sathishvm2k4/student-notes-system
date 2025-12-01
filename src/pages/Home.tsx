@@ -40,8 +40,11 @@ const Home = () => {
   const myUploadedNotes = getMyNotes();
 
   const handleStarlightClick = () => {
-    // Navigate to a dedicated Starlight Road page (create route if needed)
     navigate('/starlight');
+  };
+
+  const handleLittleHelperClick = () => {
+    navigate('/little-helper');
   };
 
   return (
@@ -76,25 +79,34 @@ const Home = () => {
       {/* Main Content */}
       <section className="container py-12">
         <Tabs defaultValue="download" className="space-y-8">
-          <TabsList className="grid w-full max-w-2xl mx-auto grid-cols-4">
+
+          <TabsList className="grid w-full max-w-3xl mx-auto grid-cols-5">
             <TabsTrigger value="download" className="gap-2">
               <Download className="h-4 w-4" />
               Download Notes
             </TabsTrigger>
+
             <TabsTrigger value="upload" className="gap-2">
               <Upload className="h-4 w-4" />
               Upload Notes
             </TabsTrigger>
+
             <TabsTrigger value="myuploads" className="gap-2">
               <FolderOpen className="h-4 w-4" />
               My Uploads
             </TabsTrigger>
+
             <TabsTrigger value="starlight" className="gap-2">
               <Star className="h-4 w-4" />
               Starlight Road
             </TabsTrigger>
+
+            <TabsTrigger value="littlehelper">
+              Little Helper
+            </TabsTrigger>
           </TabsList>
 
+          {/* DOWNLOAD */}
           <TabsContent value="download" className="space-y-6">
             <div className="flex gap-4">
               <div className="relative flex-1">
@@ -124,102 +136,69 @@ const Home = () => {
             )}
           </TabsContent>
 
+          {/* UPLOAD */}
           <TabsContent value="upload" className="space-y-6">
             <div className="mx-auto max-w-2xl text-center space-y-6">
               <div className="rounded-xl bg-gradient-card p-8 shadow-card">
                 <Upload className="mx-auto h-12 w-12 text-primary mb-4" />
                 <h2 className="text-2xl font-bold mb-2">Share Your Knowledge</h2>
                 <p className="text-muted-foreground mb-6">
-                  Upload your notes to help fellow students. Upload 10+ notes to unlock Plus Membership!
+                  Upload your notes to help fellow students.
                 </p>
                 <UploadNoteDialog />
               </div>
-
-              {user.role === 'student' && (
-                <div className="rounded-lg border border-border bg-card p-6 text-left">
-                  <h3 className="font-semibold mb-4">Upload Statistics</h3>
-                  <div className="space-y-2 text-sm">
-                    <div className="flex justify-between">
-                      <span className="text-muted-foreground">Total Uploads:</span>
-                      <span className="font-medium">{user.uploadCount || 0}</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-muted-foreground">Membership:</span>
-                      <span className="font-medium capitalize">{user.membershipType}</span>
-                    </div>
-                    {user.membershipType === 'normal' && (
-                      <div className="flex justify-between text-accent">
-                        <span>Uploads needed for Plus:</span>
-                        <span className="font-medium">{10 - (user.uploadCount || 0)}</span>
-                      </div>
-                    )}
-                  </div>
-                </div>
-              )}
             </div>
           </TabsContent>
 
+          {/* MY UPLOADS */}
           <TabsContent value="myuploads" className="space-y-6">
-            <div className="flex items-center justify-between">
-              <div>
-                <h2 className="text-2xl font-bold">My Uploaded Notes</h2>
-                <p className="text-muted-foreground">
-                  Total uploads: {myUploadedNotes.length}
-                </p>
-              </div>
+            <div>
+              <h2 className="text-2xl font-bold">My Uploaded Notes</h2>
+              <p className="text-muted-foreground">
+                Total uploads: {myUploadedNotes.length}
+              </p>
             </div>
 
-            {myUploadedNotes.length > 0 ? (
-              <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                {myUploadedNotes.map((note) => (
-                  <NoteCard key={note.id} note={note} onDownload={handleDownload} />
-                ))}
-              </div>
-            ) : (
-              <div className="text-center py-12 rounded-lg border border-dashed border-border">
-                <FolderOpen className="mx-auto h-12 w-12 text-muted-foreground mb-4" />
-                <p className="text-muted-foreground mb-2">You haven't uploaded any notes yet</p>
-                <p className="text-sm text-muted-foreground mb-4">
-                  Share your knowledge by uploading your first note!
-                </p>
-                <UploadNoteDialog />
-              </div>
-            )}
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {myUploadedNotes.map(note => (
+                <NoteCard key={note.id} note={note} onDownload={handleDownload} />
+              ))}
+            </div>
           </TabsContent>
 
-          <TabsContent value="starlight" className="space-y-6">
+          {/* STARLIGHT */}
+          <TabsContent value="starlight">
             <div className="mx-auto max-w-2xl text-center space-y-4">
-              <Star className="mx-auto h-12 w-12 text-primary mb-2" />
               <h2 className="text-2xl font-bold">Starlight Road</h2>
+
+              <div className="cursor-pointer border rounded-lg p-4 hover:bg-muted" onClick={handleStarlightClick}>
+                Explore Premium Notes
+              </div>
+              <Button onClick={handleStarlightClick}>Explore</Button>
+            </div>
+          </TabsContent>
+
+          {/* LITTLE HELPER */}
+          <TabsContent value="littlehelper">
+            <div className="mx-auto max-w-2xl text-center space-y-4">
+              <h2 className="text-2xl font-bold">Little Helper</h2>
               <p className="text-muted-foreground">
-                Curated notes and resources collected from top contributors. Click the button below to explore Starlight Road.
+                Your academic chatbot for tips, doubts and motivation
               </p>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
-                <div
-                  role="button"
-                  onClick={() => handleStarlightClick()}
-                  className="cursor-pointer rounded-lg border border-border bg-card p-4 hover:shadow hover:bg-card/90 transition"
-                >
-                  <h3 className="font-semibold">Featured Collection</h3>
-                  <p className="text-sm text-muted-foreground mt-1">A selected group of high-quality notes.</p>
-                </div>
-
-                <div
-                  role="button"
-                  onClick={() => handleStarlightClick()}
-                  className="cursor-pointer rounded-lg border border-border bg-card p-4 hover:shadow hover:bg-card/90 transition"
-                >
-                  <h3 className="font-semibold">Top Contributors</h3>
-                  <p className="text-sm text-muted-foreground mt-1">See top contributors and their uploads.</p>
-                </div>
+              <div
+                className="cursor-pointer border rounded-lg p-4 hover:bg-muted"
+                onClick={handleLittleHelperClick}
+              >
+                Open Study Chatbot
               </div>
 
-              <div className="mt-4">
-                <Button onClick={handleStarlightClick}>Explore Starlight Road</Button>
-              </div>
+              <Button onClick={handleLittleHelperClick}>
+                Start Chat
+              </Button>
             </div>
           </TabsContent>
+
         </Tabs>
       </section>
     </div>
