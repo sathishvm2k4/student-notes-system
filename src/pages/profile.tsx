@@ -4,7 +4,7 @@ import Navbar from '@/components/Navbar';
 import { getCurrentUser } from '@/lib/auth';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import fallbackImage from './image.png';
+import fallbackImage from './image.png'; // Your profile image
 
 const Profile: React.FC = () => {
   const navigate = useNavigate();
@@ -30,6 +30,7 @@ const Profile: React.FC = () => {
   // Helper to show values or fallback
   const show = (value?: string | number | null) => (value !== undefined && value !== null && String(value).trim() !== '' ? value : 'Not provided');
 
+  // Use fallbackImage if user has no photo
   const photoUrl = mergedUser.photoURL || mergedUser.photo || fallbackImage;
 
   return (
@@ -46,7 +47,7 @@ const Profile: React.FC = () => {
           <div className="mb-6 flex items-center gap-4">
             <div className="w-20 h-20 rounded-full overflow-hidden p-0 bg-gradient-to-br from-indigo-400 to-pink-400 shadow">
               <img
-                src={photoUrl as string}
+                src={photoUrl}
                 alt="User profile photo"
                 className="w-full h-full object-cover"
                 onClick={() => setShowPhoto(true)}
@@ -130,7 +131,7 @@ const Profile: React.FC = () => {
 
             <div className="rounded-lg overflow-hidden bg-white p-4">
               <img
-                src={photoUrl as string}
+                src={photoUrl}
                 alt="User profile large"
                 className="w-full h-auto object-contain rounded"
               />
